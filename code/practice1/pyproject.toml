@@ -1,0 +1,37 @@
+[project]
+name = "practice1"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "hypothesis>=6.151.13",
+]
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.60.2",
+    "pytest>=9.0.3",
+    "ruff>=0.15.10",
+]
+
+[tool.ruff]
+indent-width = 4
+line-length = 120
+
+[tool.ruff.lint]
+# See complete list: https://docs.astral.sh/ruff/rules/
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "Q",   # flake8-quotes
+    "C4",  # flake8-compreenshions
+    "UP",  # pyupgrade
+    "N",   # Pep8-naming (Naming conventions)
+    "PL",  # Pylint
+    "RUF", # Ruff
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/test_*.py" = ["PLR2004"]

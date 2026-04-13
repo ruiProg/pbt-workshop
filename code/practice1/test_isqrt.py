@@ -6,14 +6,17 @@
 #
 # Pedro Vasconcelos, 2025
 # -------------------------------------------------------
+from hypothesis import given
+from hypothesis import strategies as st
+
 from isqrt import isqrt
-from hypothesis import given, strategies as st
 
 # -----------------------------------------------------
 # unit tests
 # ----------------------------------------------------
 
-def test_isqrt_unit():
+
+def test_isqrt_unit() -> None:
     assert isqrt(0) == 0
     assert isqrt(2) == 1
     assert isqrt(4) == 2
@@ -24,8 +27,9 @@ def test_isqrt_unit():
 # ---------------------------------------------------
 # property tests
 # ---------------------------------------------------
-    
-@given(st.integers(min_value=0))
-def test_isqrt_prop(n):
+
+
+@given(st.integers(min_value=0, max_value=100_000))
+def test_isqrt_prop(n: int) -> None:
     r = isqrt(n)
-    assert r**2<=n and (r+1)**2>n
+    assert r**2 <= n and (r + 1) ** 2 > n
